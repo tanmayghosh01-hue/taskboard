@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taskboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="local-api.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <h1>Taskboard</h1>
+    <p id="summary" aria-live="polite"></p>
+    <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+    <select id="filter" aria-label="Filter by priority">
+      <option value="">Any priority</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+    <button id="new" class="primary" type="button">New task</button>
+  </header>
+
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <main class="board">
+    <section class="column" data-status="todo" aria-labelledby="h-todo">
+      <h2 id="h-todo">To do <span class="count"></span></h2>
+      <ul class="list"></ul>
+    </section>
+    <section class="column" data-status="doing" aria-labelledby="h-doing">
+      <h2 id="h-doing">Doing <span class="count"></span></h2>
+      <ul class="list"></ul>
+    </section>
+    <section class="column" data-status="done" aria-labelledby="h-done">
+      <h2 id="h-done">Done <span class="count"></span></h2>
+      <ul class="list"></ul>
+    </section>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="form">
+      <h2 id="dialog-title">New task</h2>
+      <label>Title <input name="title" required maxlength="120" autocomplete="off"></label>
+      <label>Notes <textarea name="notes" rows="4" maxlength="2000"></textarea></label>
+      <div class="row">
+        <label>Status
+          <select name="status">
+            <option value="todo">To do</option>
+            <option value="doing">Doing</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <label>Priority
+          <select name="priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>Due <input name="due" type="date"></label>
+      </div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="delete" class="danger" type="button">Delete task</button>
+        <button id="cancel" type="button">Cancel</button>
+        <button class="primary" type="submit">Save task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="card">
+    <li class="card" draggable="true">
+      <button class="open" type="button"></button>
+      <p class="notes"></p>
+      <p class="meta"><span class="priority"></span><time class="due"></time></p>
+    </li>
+  </template>
+</body>
+</html>
